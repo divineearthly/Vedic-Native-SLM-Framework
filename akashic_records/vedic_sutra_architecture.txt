@@ -1,0 +1,4 @@
+Vedic Elite Core - Architecture Notes:
+Sutra: Urdhva Tiryakbhyam (Vertically and Crosswise).
+Application: Q4_0 (4-bit INT) quantization matrix multiplication.
+Constraints: The cross-multiplication block natively divides 8-bit registers into two 4-bit boundaries (nibbles). This mapping perfectly fits within the 4-bit INT quantization boundary, allowing parallel execution of four Q4_0 dot products within a single ARM NEON vdotq_s32 register cycle without overflowing the 1GB RAM limit.
